@@ -1,17 +1,17 @@
 # Build a Canvas Data Warehouse on AWS in 30 minutes!
 ## Introduction
 Canvas Data provides a wealth of useful information that can be leveraged in many interesting ways, but there are a few hurdles that can make it hard to even get started:
-the Canvas Data API uses a different authentication mechanism than the one that you're probably already used to using with the Canvas API
-Data is provided in raw tab-delimited files. To be useful, they typically need to be loaded into some kind of database. 
-For larger tables, data is split across multiple files, each of which must be downloaded and loaded into your database. 
-The size of the data can be unwieldy for use with locally-running tools such as Excel. 
-Maintaining a local database and keeping up with schema changes can be tedious.
+* The Canvas Data API uses a different authentication mechanism than the one that you're probably already used to using with the Canvas API.
+* Data is provided in raw tab-delimited files. To be useful, they typically need to be loaded into some kind of database. 
+* For larger tables, data is split across multiple files, each of which must be downloaded and loaded into your database. 
+* The size of the data can be unwieldy for use with locally-running tools such as Excel. 
+* Maintaining a local database and keeping up with schema changes can be tedious.
 
 This tutorial will show how you can build a data warehouse for your Canvas Data using Amazon Web Services. Besides solving all of the problems above, this cloud-based solution has several advantages compared to maintaining a local database:
-You can easily keep your warehouse up to date by scheduling the synchronization process to run daily.
-You can store arbitrarily large amounts of data very cheaply.
-There are no machines to maintain, operating systems to patch, or software to upgrade.
-You can easily share your Canvas Data Warehouse with colleagues and collaborators. 
+* You can easily keep your warehouse up to date by scheduling the synchronization process to run daily.
+* You can store arbitrarily large amounts of data very cheaply.
+* There are no machines to maintain, operating systems to patch, or software to upgrade.
+* You can easily share your Canvas Data Warehouse with colleagues and collaborators. 
 ## Before we get started
 Before you begin this tutorial, you should make sure that you've got an AWS account available, and that you have administrator access. You'll also need an API key and secret for the Canvas Data API. 
 ## AWS services we'll use
