@@ -27,13 +27,13 @@ It's important to note that if you follow this tutorial, you'll be creating reso
 
 Querying your data with Athena may incur additional costs depending on the queries that you run. AWS charges $5 per terabyte scanned for your queries. So -- if we somehow wrote a query that scanned every single record in every single table in our database (all 380GB), it would cost us $1.90.  The actual queries that you run will typically cost pennies.
 ## Let's build a warehouse!
-1. Clone the git repository, or download the CloudFormation template.
+1. Clone this git repository, or download the CloudFormation template.
 1. Log into the AWS console and access the CloudFormation service. 
-1. Click on the "Create Stack" button
-1. On the next screen, leave the "Template is ready" option. Below, choose the "Upload a template file" option and click the "Choose file" button.  Upload the CloudFormation template that you downloaded or cloned in step 1. Click Next.
+1. Click on the `Create Stack` button
+1. On the next screen, leave the "Template is ready" option. Below, choose the `Upload a template file` option and click the `Choose file` button.  Upload the CloudFormation template that you downloaded or cloned in step 1. Click Next.
 1.  On the stack details screen, first enter a name for this stack. Something like "canvas-data-warehouse" is fine. Enter your Canvas Data API key and secret in the fields provided. Enter your email address (so that you can receive updates when the synchronization process runs). You can leave the default values for the other parameters. Click Next.
 1. On the stack options screen, leave all of the default values and click Next. 
-1. On the review screen, scroll to the bottom and check the box to acknowledge that the template will create IAM resources (roles, in this case). Click the "Create stack" button, and watch as the process begins!
+1. On the review screen, scroll to the bottom and check the box to acknowledge that the template will create IAM resources (roles, in this case). Click the `Create stack` button, and watch as the process begins!
 
 It'll take several minutes for all of the resources defined in the CloudFormation template to be created. You can follow the progress on the Events tab. Once the stack is complete, check your email -- you should have received a message from SNS asking you to confirm your subscription. Click on the link in the email and you'll be all set to receive updates from the data-synchronization process.
 
@@ -41,10 +41,10 @@ Now we're ready to load some data!
 ## Loading data into the warehouse
 Instructure's documentation for the Canvas Data API describes an algorithm for maintaining a snapshot of your current data:
 
-> Make a request to the "sync" API endpoint, and for every file returned:
-> If the filename has been downloaded previously, do not download it
-> If the filename has not yet been downloaded, download it
-> After all files have been processed, delete any local file that isn't in the list of files from the API
+    Make a request to the "sync" API endpoint, and for every file returned:
+    - If the filename has been downloaded previously, do not download it
+    - If the filename has not yet been downloaded, download it
+    After all files have been processed, delete any local file that isn't in the list of files from the API
 
 The CloudFormation stack that you just created includes an implementation of this algorithm using Lambda functions.  A scheduled job will run the synchronization process every day at 10am UTC, but right now we don't want to wait -- we want to manually kick off the synchronization process and watch the initial set of data get loaded into our warehouse.
 
