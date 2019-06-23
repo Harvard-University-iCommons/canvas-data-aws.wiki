@@ -17,7 +17,7 @@ Before you begin this tutorial, you should make sure that you've got an AWS acco
 
 Experience with relational databases and writing SQL will be necessary in order to query your data. Experience with AWS and the AWS console will be helpful. 
 
-Be aware that you'll be creating AWS resources in your account that are not free, but the total cost to run this data warehouse should be under about $10/month. There's also a cost associated with the queries that you run against this data, but typical queries will only cost pennies. See the [[Cost page|cost]] for more details.
+Be aware that you'll be creating AWS resources in your account that are not free, but the total cost to run this data warehouse should be under about $10/month. There's also a cost associated with the queries that you run against this data, but typical queries will only cost pennies.
 ## AWS services we'll use
 We'll use several different AWS services to build the warehouse:
 * **S3**: we'll store all of the raw data files in an S3 bucket.  Since S3 buckets are unlimited in size and extremely durable, we won't need to worry about running out of space or having a hard drive fail.
