@@ -48,9 +48,9 @@ Instructure's documentation for the Canvas Data API describes an algorithm for m
     After all files have been processed:
     - Delete any local file that isn't in the list of files from the API
 
-The CloudFormation stack that you just created includes an implementation of this algorithm using Lambda functions.  A scheduled job will run the synchronization process every day at 10am UTC, but right now we don't want to wait -- we want to manually kick off the synchronization process and watch the initial set of data get loaded into our warehouse.
+The CloudFormation stack that you just created includes an implementation of this algorithm using Lambda functions.  A scheduled job will run the synchronization process every day at 10am UTC, but right now we don't want to wait -- let's manually kick off the synchronization process and watch the initial set of data get loaded into our warehouse.
 
-To do that, we just need to manually invoke the sync-canvas-data-files function. Back in the AWS console, access the Lambda service.  You'll see the two functions that are used by our warehouse listed -- click on the sync-canvas-data-files function. 
+To do that, we just need to manually invoke the `sync-canvas-data-files` function. Back in the AWS console, access the Lambda service.  You'll see the two functions that are used by our warehouse listed -- click on the `sync-canvas-data-files` function. 
 
 On this screen you can see the details about the Lambda function. We can use the AWS Lambda Console's test feature to invoke the function. Click on the `Configure test events` button, enter a name for your test event (like "manual"), and click `Create`. Now click on the `Test` button, and your Lambda function will be executed.  The console will show an indication that the function is running, and when it's complete you'll see the results.  You'll also receive the results in your email box. 
 ## Querying your data
