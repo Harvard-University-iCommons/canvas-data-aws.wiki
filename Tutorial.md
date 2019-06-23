@@ -56,4 +56,7 @@ On this screen you can see the details about the Lambda function. We can use the
 ## Querying your data
 When the Lambda function above ran, in addition to downloading all of the raw data files, it created tables in our Glue data catalog. That allows us to open up the Athena console, see the database structure, and run SQL queries. 
 <screenshots>
- 
+
+Some example queries:
+
+`tbd`
