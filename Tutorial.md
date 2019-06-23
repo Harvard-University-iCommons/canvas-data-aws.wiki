@@ -2,28 +2,30 @@
 ## Introduction
 Canvas Data provides a wealth of useful information that can be leveraged in many interesting ways, but there are a few hurdles that can make it hard to even get started:
 * The Canvas Data API uses a different authentication mechanism than the one that you're probably already used to using with the Canvas API.
-* Data is provided in raw tab-delimited files. To be useful, they typically need to be loaded into some kind of database. 
+* Data is provided in compressed tab-delimited files. To be useful, they typically need to be loaded into some kind of database. 
 * For larger tables, data is split across multiple files, each of which must be downloaded and loaded into your database. 
 * The size of the data can be unwieldy for use with locally-running tools such as Excel. 
 * Maintaining a local database and keeping up with schema changes can be tedious.
 
-This tutorial will show how you can build a data warehouse for your Canvas Data using Amazon Web Services. Besides solving all of the problems above, this cloud-based solution has several advantages compared to maintaining a local database:
+This tutorial will show you how to build a data warehouse for your Canvas Data using Amazon Web Services. Besides solving all of the problems above, this cloud-based solution has several advantages compared to maintaining a local database:
 * You can easily keep your warehouse up to date by scheduling the synchronization process to run daily.
-* You can store arbitrarily large amounts of data very cheaply.
+* You can store large amounts of data very cheaply.
 * There are no machines to maintain, operating systems to patch, or software to upgrade.
 * You can easily share your Canvas Data Warehouse with colleagues and collaborators. 
 ## Before we get started
 Before you begin this tutorial, you should make sure that you've got an AWS account available, and that you have administrator access. You'll also need an API key and secret for the Canvas Data API. 
 
-Be aware that you'll be creating AWS resources in your account that are not free, but the total cost to run this data warehouse should be under $10/month. There's also a cost associated with the queries that you run against this data, but typical queries will only cost pennies. See the [[Cost page|cost]] for more details.
+Experience with relational databases and writing SQL will be necessary in order to query your data. Experience with AWS and the AWS console will be helpful. 
+
+Be aware that you'll be creating AWS resources in your account that are not free, but the total cost to run this data warehouse should be under about $10/month. There's also a cost associated with the queries that you run against this data, but typical queries will only cost pennies. See the [[Cost page|cost]] for more details.
 ## AWS services we'll use
 We'll use several different AWS services to build the warehouse:
-* S3: we'll store all of the raw data files in an S3 bucket.  Since S3 buckets are unlimited in size and extremely durable, we won't need to worry about running out of space or having a hard drive fail.
-* Lambda: we'll use serverless Lambda functions to synchronize files to the S3 bucket.  Since we can launch hundreds or even thousands of Lambda functions in parallel, downloading all of our files is very fast.
-* SNS: this service will send us notifications when the synchronization process runs.
-* Glue: we'll create a data catalog that describes the contents of our raw files. This creates a "virtual database" of tables and columns. 
-* Athena: we'll use this analytics tool along with the Glue data catalog to query the data files directly without having to load them into a database first
-* CloudFormation: we'll use AWS' infrastructure automation service to set up all of the pieces above in one easy step!
+* **S3**: we'll store all of the raw data files in an S3 bucket.  Since S3 buckets are unlimited in size and extremely durable, we won't need to worry about running out of space or having a hard drive fail.
+* **Lambda**: we'll use serverless Lambda functions to synchronize files to the S3 bucket.  Since we can launch hundreds or even thousands of Lambda functions in parallel, downloading all of our files is very fast.
+* **SNS**: we'll use the Simple Notification Service to let us know when the synchronization process runs.
+* **Glue**: we'll create a data catalog that describes the contents of our raw files. This creates a "virtual database" of tables and columns. 
+* **Athena**: we'll use this analytics tool along with the Glue data catalog to query the data files directly without having to load them into a database first
+* **CloudFormation**: we'll use AWS' infrastructure automation service to set up all of the pieces above in one easy step!
 
 ## Let's build a warehouse!
 1. Download the [CloudFormation template](https://raw.githubusercontent.com/Harvard-University-iCommons/canvas-data-aws/master/cloud_formation/canvas_data_aws.yaml).
