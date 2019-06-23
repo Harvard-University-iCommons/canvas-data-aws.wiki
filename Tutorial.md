@@ -25,13 +25,12 @@ We'll use several different AWS services to build the warehouse:
 * **SNS**: we'll use the Simple Notification Service to let us know when the synchronization process runs.
 * **Glue**: we'll create a data catalog that describes the contents of our raw files. This creates a "virtual database" of tables and columns. 
 * **Athena**: we'll use this analytics tool along with the Glue data catalog to query the data files directly without having to load them into a database first
-* **CloudFormation**: we'll use AWS' infrastructure automation service to set up all of the pieces above in one easy step!
+* **CloudFormation**: we'll use AWS' infrastructure automation service to set up all of the pieces above in a few easy steps!
 
 ## Let's build a warehouse!
-1. Download the [CloudFormation template](https://raw.githubusercontent.com/Harvard-University-iCommons/canvas-data-aws/master/cloud_formation/canvas_data_aws.yaml).
 1. Log into the AWS console and access the CloudFormation service. 
 1. Click on the `Create Stack` button
-1. On the next screen, leave the `Template is ready` option selected. Below, choose the `Upload a template file` option and click the `Choose file` button.  Upload the CloudFormation template that you downloaded in step 1. Click `Next`.
+1. On the next screen, leave the `Template is ready` and `Amazon S3 URL` options selected. Below, Enter this S3 URL: `https://huit-at-public-build-artifacts.s3.amazonaws.com/canvas-data-aws/canvas_data_aws.yaml`. Click `Next`.
 1.  On the stack details screen, first enter a name for this stack. Something like "canvas-data-warehouse" is fine. Enter your Canvas Data API key and secret in the fields provided. Enter your email address (so that you can receive updates when the synchronization process runs). You can leave the default values for the other parameters. Click `Next`.
 1. On the stack options screen, leave all of the default values and click `Next`. 
 1. On the review screen, scroll to the bottom and check the box to acknowledge that the template will create IAM resources (roles, in this case). Click the `Create stack` button, and watch as the process begins!
