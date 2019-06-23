@@ -1,3 +1,0 @@
-Our own Canvas Data snapshot is currently around 380GB and costs about $8.75/month to store. AWS Lambda includes 400,000 GB-seconds of free usage each month, and running this warehouse should consume less than 50,000 GB-seconds per month. Without the free-tier credits, the Lambda cost would still be less than $1. Maintaining your Canvas Data Warehouse should cost you less than $10/month.
-
-Querying your data with Athena may incur additional costs depending on the queries that you run. AWS charges $5 per terabyte scanned for your queries. So -- if we somehow wrote a query that scanned every single record in every single table in our database (all 380GB), it would cost us $1.90. The actual queries that you run will typically cost pennies.
