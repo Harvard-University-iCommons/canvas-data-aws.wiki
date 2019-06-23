@@ -54,7 +54,10 @@ To do that, we just need to manually invoke the `sync-canvas-data-files` functio
 On this screen you can see the details about the Lambda function. We can use the AWS Lambda Console's test feature to invoke the function. Click on the `Configure test events` button, enter a name for your test event (like "manual"), and click `Create`. Now click on the `Test` button, and your Lambda function will be executed.  The console will show an indication that the function is running, and when it's complete you'll see the results.  You'll also receive the results in your email box. 
 ## Querying your data
 When the Lambda function above ran, in addition to downloading all of the raw data files, it created tables in our Glue data catalog. That allows us to open up the Athena console, see the database structure, and run SQL queries. 
-<screenshots>
+
+Instructure provides documentation on the Canvas Data schema. (link tbd)
+
+(screenshots tbd)
 
 Some example queries:
 
