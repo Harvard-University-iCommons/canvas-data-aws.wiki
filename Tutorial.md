@@ -1,6 +1,6 @@
 # Build a Canvas Data Warehouse on AWS in 30 minutes!
 ## Introduction
-Canvas Data provides a wealth of useful information that can be leveraged in many interesting ways, but there are a few hurdles that can make it hard to even get started:
+Canvas Data provides a wealth of information that can be used in many interesting ways, but there are a few hurdles that can make it hard to even get started:
 * The Canvas Data API uses a different authentication mechanism than the one that you're probably already used to using with the Canvas API.
 * Data is provided in compressed tab-delimited files. To be useful, they typically need to be loaded into some kind of database. 
 * For larger tables, data is split across multiple files, each of which must be downloaded and loaded into your database. 
